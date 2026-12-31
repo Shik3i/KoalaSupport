@@ -29,20 +29,20 @@
   --accent: #1c7a48;
 
   /* stars */
-  --star-on: #b9811a;
-  --star-off: rgb(19 33 26 / 38%);
+  --star-on: #a6700f;
+  --star-off: rgb(19 33 26 / 50%);
 
   /* bands */
   --cream: #f4f0e3;
   --band-hero: #0c311e;
   --band-ink: #13211a;
-  --band-green: #1b7a49;
+  --band-green: #166a3b;
   --band-bg: var(--paper);
   --on-green: #f4f0e3;
-  --on-green-soft: rgb(244 240 227 / 74%);
+  --on-green-soft: rgb(244 240 227 / 86%);
   --on-green-rule: rgb(244 240 227 / 24%);
   --on-green-rule-strong: rgb(244 240 227 / 48%);
-  --on-green-accent: #0c311e;
+  --on-green-accent: #f0b95a;
   --amber: #f0b95a;
 
   --grain-opacity: 0.03;
@@ -259,9 +259,9 @@ h1 em, h2 em { font-style: italic; }
   font-size: clamp(2.4rem, 6vw, 5.2rem);
   line-height: 0.78;
   letter-spacing: -0.04em;
-  opacity: 0.4;
+  opacity: 0.5;
 }
-.band--green .num { opacity: 0.55; }
+.band--green .num { opacity: 0.6; }
 .band h2 {
   font-size: clamp(2rem, 4.6vw, 3.8rem);
   line-height: 0.98;
@@ -320,7 +320,7 @@ h1 em, h2 em { font-style: italic; }
   transition: border-color 0.2s var(--ease);
 }
 .line::placeholder { color: var(--ink-soft); opacity: 0.85; }
-.line:focus { outline: none; border-bottom-color: currentColor; }
+.line:focus { border-bottom-color: currentColor; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; padding-top: 4px; }
 .btn {

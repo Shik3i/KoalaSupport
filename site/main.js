@@ -97,7 +97,12 @@ for (const form of document.querySelectorAll("form.rate")) {
       await navigator.clipboard.writeText(payload);
       setStatus(`Copied. Paste it into a mail to ${feedbackEmail}.`);
     } catch {
-      setStatus("Clipboard blocked. Select the text by hand.");
+      const field = form.querySelector("textarea");
+      if (field) {
+        field.value = payload;
+        field.select();
+      }
+      setStatus("Clipboard blocked. The message is in the text box, select and copy it.");
     }
   });
 }

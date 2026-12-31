@@ -9,6 +9,8 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://support.koalastuff.net/">
     <meta property="og:image" content="https://support.koalastuff.net/assets/koalastuff-logo-512.png">
+    <meta property="og:image:alt" content="KoalaStuff logo">
+    <meta property="og:site_name" content="KoalaStuff Support">
     <meta name="twitter:card" content="summary_large_image">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests">
     <link rel="canonical" href="https://support.koalastuff.net/">
@@ -83,7 +85,7 @@
                 <label class="sr-only" for="sync-msg">Message about KoalaSync</label>
                 <textarea id="sync-msg" class="line" rows="1" maxlength="400" placeholder="One line, if you want"></textarea>
                 <div class="actions">
-                  <button type="submit" class="btn btn--send">Send</button>
+                  <button type="submit" class="btn btn--send" disabled>Send</button>
                   <button type="button" class="text-btn text-btn--quiet" data-copy hidden>Copy</button>
                   <span class="status" role="status"></span>
                 </div>
@@ -97,7 +99,7 @@
                   <h3>KoalaShot</h3>
                   <p class="ext__tag">Full-page screenshots in the browser, with a local editor for arrows, blur and redaction.</p>
                   <p class="ext__links">
-                    <a class="u" href="https://chromewebstore.google.com/detail/koalashot/ohdhaimfgkjcnggkhggomgajclnhhbfk" title="KoalaShot on the Chrome Web Store" rel="noopener noreferrer">Chrome</a>
+                    <a class="u" href="https://chromewebstore.google.com/detail/koalashot-%E2%80%93-full-page-scr/gjlfmemgdchdmnnggnjpcgmofbhlcdoe" title="KoalaShot on the Chrome Web Store" rel="noopener noreferrer">Chrome</a>
                     <a class="u" href="https://shot.koalastuff.net" title="shot.koalastuff.net" rel="noopener noreferrer">shot.koalastuff.net</a>
                   </p>
                 </div>
@@ -121,7 +123,7 @@
                 <label class="sr-only" for="shot-msg">Message about KoalaShot</label>
                 <textarea id="shot-msg" class="line" rows="1" maxlength="400" placeholder="One line, if you want"></textarea>
                 <div class="actions">
-                  <button type="submit" class="btn btn--send">Send</button>
+                  <button type="submit" class="btn btn--send" disabled>Send</button>
                   <button type="button" class="text-btn text-btn--quiet" data-copy hidden>Copy</button>
                   <span class="status" role="status"></span>
                 </div>
@@ -141,12 +143,12 @@
                 </div>
               </div>
 
-              <form class="rate rate--plain" data-extension="KoalaStuff" novalidate>
+              <form class="rate rate--plain" novalidate>
                 <p class="rating-word">no rating needed</p>
                 <label class="sr-only" for="other-msg">Message</label>
                 <textarea id="other-msg" class="line" rows="2" maxlength="600" placeholder="Which tool, and what happened?"></textarea>
                 <div class="actions">
-                  <button type="submit" class="btn btn--send">Send</button>
+                  <button type="submit" class="btn btn--send" disabled>Send</button>
                   <button type="button" class="text-btn text-btn--quiet" data-copy hidden>Copy</button>
                   <span class="status" role="status"></span>
                 </div>

@@ -28,7 +28,7 @@
 |---|---|---|
 | Feedback address | `<body data-feedback-email="admin@koalastuff.net">` | Written into the footer link and every `mailto:`. Change it to a dedicated alias (e.g. `support@koalastuff.net`) once that mailbox exists. |
 | Monthly total | `.ledger__row--total[data-monthly-cost-row]` (hidden) + `<dd class="ledger__total" data-monthly-cost>` | Fill `data-monthly-cost="€ 12 / month"` and `main.js` unhides the row and prints the value. |
-| Extension rows | `.rows` → `<article class="row">` | Left: `.ext` (icon, name, tagline, `.ext__links`). Right: `<form class="rate">`. Rating radios are named `rating-<id>`; the plain row carries `rate--plain` (no stars, 42 px offset to keep the columns on one line) and `data-extension="KoalaStuff"`. |
+| Extension rows | `.rows` → `<article class="row">` | Left: `.ext` (icon, name, tagline, `.ext__links`). Right: `<form class="rate">`. Rating radios are named `rating-<id>`; the plain row carries `rate--plain` (no stars, 42 px offset to keep the columns on one line) and takes its name from its `<h3>` ("Something else"). |
 | Cost rows | `.ledger` → `.ledger__row` | `<dt>` = `.ledger__name` + `.ledger__desc`, `<dd class="ledger__cadence">` = `monthly` / `yearly` / `once` (rendered uppercase). |
 | Section links | `.bar__nav` | Three anchors in the hero brand bar: `#rate`, `#costs`, `#kofi`. |
 
@@ -54,7 +54,7 @@ python3 -m http.server 8123 --directory site
 `site/` **is** the deployable folder, there is no build step.
 
 1. Copy `site/*` to `/var/www/support` on the VPS.
-2. Use `Caddyfile.example` as the `support.koalastuff.net` block (strict CSP, HSTS, asset caching, zstd/gzip).
+2. Use `Caddyfile.example` as the `support.koalastuff.net` block (strict CSP, HSTS, asset caching, zstd/gzip, own `404.html` via `handle_errors`).
 3. Remove the old `redir https://ko-fi.com/koaladev` block for this host.
 4. `_headers` mirrors the same policy for Netlify-style hosts; Caddy reads its `header` blocks instead.
 
