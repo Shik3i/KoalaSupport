@@ -7,25 +7,24 @@ for (const target of document.querySelectorAll("[data-feedback-address]")) {
   if (target.tagName === "A") target.href = `mailto:${feedbackEmail}`;
 }
 
-const monthlyCost = document.querySelector("[data-monthly-cost]");
-if (monthlyCost) {
-  const value = (monthlyCost.dataset.monthlyCost || "").trim();
-  if (value) {
-    monthlyCost.textContent = value;
-    const note = document.querySelector("[data-monthly-cost-note]");
-    if (note) note.hidden = false;
-  }
+// Optional monthly total: hidden until data-monthly-cost is filled in.
+const costValue = (document.querySelector("[data-monthly-cost]")?.dataset.monthlyCost || "").trim();
+if (costValue) {
+  const value = document.querySelector("[data-monthly-cost]");
+  const row = document.querySelector("[data-monthly-cost-row]");
+  if (value) value.textContent = costValue;
+  if (row) row.hidden = false;
 }
+
+const ratingWords = { 1: "nope", 2: "meh", 3: "fine", 4: "good", 5: "love it" };
 
 function extensionName(form) {
   if (form.dataset.extension) return form.dataset.extension;
-  const heading = form.closest("article")?.querySelector("h3");
-  return heading ? heading.textContent.trim() : "KoalaStuff";
+  return form.closest(".row")?.querySelector("h3")?.textContent.trim() || "KoalaStuff";
 }
 
 function ratingOf(form) {
-  const checked = form.querySelector('input[type="radio"]:checked');
-  return checked ? checked.value : "";
+  return form.querySelector('input[type="radio"]:checked')?.value || "";
 }
 
 function buildMessage(form) {
@@ -34,68 +33,85 @@ function buildMessage(form) {
   const text = (form.querySelector("textarea")?.value || "").trim();
   const lines = [];
   if (rating) {
-    lines.push(`Rating: ${rating} / 5`);
+    lines.push(`Rating: ${rating} / 5 (${ratingWords[rating]})`);
     lines.push(`Extension: ${name}`);
   } else {
     lines.push(`Topic: ${name}`);
   }
-  if (text) {
-    lines.push("", text);
-  }
-  lines.push("", "— sent from https://support.koalastuff.net");
-  const subject = rating
-    ? `KoalaStuff feedback: ${name} (${rating}/5)`
-    : `KoalaStuff feedback: ${name}`;
-  return { subject, body: lines.join("\n") };
+  if (text) lines.push("", text);
+  lines.push("", "sent from https://support.koalastuff.net");
+  return {
+    subject: rating ? `KoalaStuff feedback: ${name} (${rating}/5)` : `KoalaStuff feedback: ${name}`,
+    body: lines.join("\n"),
+  };
 }
 
-for (const form of document.querySelectorAll("form.feedback")) {
-  const status = form.querySelector(".feedback-status");
+for (const form of document.querySelectorAll("form.rate")) {
+  const status = form.querySelector(".status");
   const copyButton = form.querySelector("[data-copy]");
-
+  const word = form.querySelector(".rating-word");
   const setStatus = (text) => {
     if (status) status.textContent = text;
   };
 
+  for (const radio of form.querySelectorAll('input[type="radio"]')) {
+    radio.addEventListener("change", () => {
+      if (word) word.textContent = `${radio.value} / 5 — ${ratingWords[radio.value]}`;
+    });
+  }
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const name = extensionName(form);
     const rating = ratingOf(form);
     const text = (form.querySelector("textarea")?.value || "").trim();
     if (!rating && !text) {
-      setStatus("Pick a star rating or write a short message first.");
+      const hasStars = Boolean(form.querySelector('input[type="radio"]'));
+      setStatus(hasStars ? "Pick a rating or write a line first." : "Write a line first.");
       return;
     }
     if (!feedbackEmail) {
-      setStatus("No feedback address is configured on this page yet.");
+      setStatus("No feedback address configured.");
       return;
     }
     const { subject, body } = buildMessage(form);
-    const mailto = `mailto:${feedbackEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     if (copyButton) copyButton.hidden = false;
-    setStatus(
-      rating
-        ? `Opening your mail app with your ${rating}/5 rating for ${name} — nothing was sent yet.`
-        : `Opening your mail app with your message about ${name} — nothing was sent yet.`,
-    );
-    window.location.href = mailto;
+    setStatus("Opening your mail app. Nothing sent yet.");
+    window.location.href = `mailto:${feedbackEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 
   copyButton?.addEventListener("click", async () => {
     const { subject, body } = buildMessage(form);
-    const payload = feedbackEmail ? `${subject}\n\n${body}` : body;
+    const payload = `${subject}\n\n${body}`;
     try {
       await navigator.clipboard.writeText(payload);
-      setStatus("Message copied — paste it into any mail to " + feedbackEmail + ".");
+      setStatus(`Copied. Paste it into a mail to ${feedbackEmail}.`);
     } catch {
-      setStatus("Clipboard is blocked in this browser — select the text and copy it by hand.");
+      setStatus("Clipboard blocked. Select the text by hand.");
     }
   });
+}
 
-  for (const radio of form.querySelectorAll('input[type="radio"]')) {
-    radio.addEventListener("change", () => {
-      const name = extensionName(form);
-      setStatus(`Rated ${name}: ${radio.value} / 5`);
-    });
+// Reveal sections on scroll (skipped when the user prefers no motion).
+const sections = document.querySelectorAll(".reveal");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduceMotion && "IntersectionObserver" in window) {
+  document.documentElement.dataset.reveal = "on";
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        }
+      }
+    },
+    { rootMargin: "0px 0px -10% 0px", threshold: 0 },
+  );
+  for (const section of sections) observer.observe(section);
+  // Anything already on screen when the page loads shows straight away.
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top < window.innerHeight * 0.9) section.classList.add("is-in");
   }
+} else {
+  for (const section of sections) section.classList.add("is-in");
 }

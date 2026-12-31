@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./site/assets/koalastuff-logo-128.png" alt="KoalaStuff Logo" width="128" />
   <h1>KoalaStuff Support</h1>
-  <p>The support and thank-you page behind <strong><a href="https://support.koalastuff.net">support.koalastuff.net</a></strong> — rate an extension, leave a short message, see where the server costs go, then find the Ko-fi link.</p>
+  <p>The support page behind <strong><a href="https://support.koalastuff.net">support.koalastuff.net</a></strong> — rate an extension, see what the server costs, then the Ko-fi link.</p>
 
   <p>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License MIT" /></a>
@@ -11,28 +11,34 @@
 </div>
 
 > [!NOTE]
-> One static page, hand-written HTML/CSS/JS, no build step, no backend, no analytics, no cookies. Same design tokens as the other KoalaStuff product pages (light + dark via `prefers-color-scheme`), strict CSP.
+> One static page, hand-written HTML/CSS/JS, no build step, no backend, no analytics, no cookies. Editorial layout: Instrument Serif (self-hosted, OFL) for display type, system sans for body, system mono for labels, paper grain, hairline rules, light + dark via `prefers-color-scheme`, strict CSP.
 
 ---
 
 ## What the page does
 
-1. **Thanks** — the visitor lands on a short thank-you hero instead of an instant redirect to Ko-fi.
-2. **Rate an extension** — one card per shipped extension (KoalaSync, KoalaShot) plus a general "Something else" card. A visitor picks 1–5 stars and/or writes a short message; the button opens their own mail app with a pre-filled `mailto:` draft. A "Copy message" button is the fallback when no mail client is configured.
-3. **Server costs** — what the money actually pays for: the Hetzner VPS, the domains, the one-time Chrome Web Store registration.
-4. **Ko-fi** — the only place support comes in: <https://ko-fi.com/koaladev>.
-
-Nothing on the page sends or stores anything: the feedback text becomes a `mailto:` link that leaves through the visitor's own mail client.
+1. **Hero** — one headline, one paragraph, a quiet index of the three sections. No buttons, no marketing panels.
+2. **01 Rate an extension** — one row per shipped extension (KoalaSync, KoalaShot) plus a general "Something else" row. A visitor picks 1–5 stars and/or writes a line; **Send** opens their own mail app with a pre-filled `mailto:` draft, **Copy** is the fallback when no mail client is configured. Nothing is sent or stored by the page.
+3. **02 What it costs** — a ledger of what the money pays for: the Hetzner VPS, the domains, the one-time Chrome Web Store registration, each with a cadence label (`monthly` / `yearly` / `once`).
+4. **03 Ko-fi** — the one big link: `ko-fi.com/koaladev`.
 
 ## Configuration (all in `site/index.html`)
 
 | What | Where | Notes |
 |---|---|---|
-| Feedback address | `<body data-feedback-email="admin@koalastuff.net">` | Rendered into the trust list and used for every `mailto:`. Change it to a dedicated alias (e.g. `support@koalastuff.net`) once that mailbox exists. |
-| Monthly total | `<strong data-monthly-cost=""></strong>` in the costs section | Empty = the total line stays hidden. Fill it with a string such as `€ 12 / month` and the line appears with the "per month" note. |
-| Extension cards | `#extensions` → `<article class="card ext-card">` | Each card carries its own `<form class="feedback">`; the rating radios are named `rating-<extension id>`. The "Something else" card has no rating field and carries `data-extension="KoalaStuff"`. |
-| Cost items | `#costs` → `.grid-3` | Three cards: Server, Domains, Store accounts. Add a fourth card if a cost class appears. |
-| Ko-fi URL | `https://ko-fi.com/koaladev` | Header CTA, trust row link and footer link. |
+| Feedback address | `<body data-feedback-email="admin@koalastuff.net">` | Written into the footer link and every `mailto:`. Change it to a dedicated alias (e.g. `support@koalastuff.net`) once that mailbox exists. |
+| Monthly total | `<div class="ledger__row ledger__row--total" data-monthly-cost-row hidden>` + `<dd class="ledger__total" data-monthly-cost>` | Hidden by default. Fill `data-monthly-cost="€ 12 / month"` and `main.js` unhides the row and prints the value. |
+| Extension rows | `.rows` → `<article class="row">` | Left: `.ext` (icon, name, tagline, `.ext__links`). Right: `<form class="rate">`. Rating radios are named `rating-<id>`; the plain row carries `rate--plain` (no stars) and `data-extension="KoalaStuff"`. |
+| Cost rows | `.ledger` → `.ledger__row` | `<dt>` = name + `.ledger__desc`, `<dd class="ledger__cadence">` = `monthly` / `yearly` / `once`. Add rows freely; the total row stays last. |
+| Hero index | `.hero__index` | Three anchor links (`#rate`, `#costs`, `#kofi`). It is the only section navigation — the header holds just the brand. |
+
+## Design system
+
+- **Tokens** in `:root` (and the `prefers-color-scheme: dark` block): `--paper`, `--ink`, `--ink-soft`, `--rule`, `--rule-strong`, `--accent`, `--star-on`, `--star-off`, `--glow`, `--grain-opacity`, plus the font stacks `--font-display`, `--font-sans`, `--font-mono`.
+- **Fonts:** `site/assets/fonts/instrument-serif-latin{,-italic}.woff2` (Instrument Serif, SIL OFL 1.1, licence in `assets/fonts/OFL.txt`), preloaded in `<head>`. Icons and logo come from `KoalaLanding/src/assets`.
+- **Texture:** `site/assets/noise.png` (64 px grayscale noise) tiled at 128 px via `body::after` with `opacity: var(--grain-opacity)`.
+- **Motion:** hero lines rise in on load; sections fade in through `IntersectionObserver` (`html[data-reveal] .reveal`). Sections stay visible without JS, and everything is disabled under `prefers-reduced-motion`.
+- **No inline styles or scripts anywhere** — the CSP has no `'unsafe-inline'`.
 
 ## Local preview
 
@@ -43,25 +49,25 @@ python3 -m http.server 8123 --directory site
 
 ## Deploy (Caddy on the koalastuff.net VPS)
 
-The repo has no build pipeline: `site/` **is** the deployable folder.
+`site/` **is** the deployable folder, there is no build step.
 
 1. Copy `site/*` to `/var/www/support` on the VPS.
-2. Use `Caddyfile.example` as the `support.koalastuff.net` block (strict CSP, HSTS, immutable asset caching, zstd/gzip).
+2. Use `Caddyfile.example` as the `support.koalastuff.net` block (strict CSP, HSTS, asset caching, zstd/gzip).
 3. Remove the old `redir https://ko-fi.com/koaladev` block for this host.
-4. `_headers` mirrors the same policy for Netlify-style hosts; Caddy reads the `header` blocks from the Caddyfile instead.
+4. `_headers` mirrors the same policy for Netlify-style hosts; Caddy reads its `header` blocks instead.
 
 ## Files
 
 ```
 site/
   index.html      the whole page
-  styles.css      design tokens (light + dark), layout, star rating widget
-  main.js         star selection, mailto builder, copy fallback, optional monthly total
-  404.html        one-pager 404
+  styles.css      tokens, layout, stars, ledger, motion
+  main.js         star state, mailto builder, copy fallback, optional total row, reveal
+  404.html        one-page 404 in the same style
   robots.txt      allow all
   sitemap.xml     single URL
   _headers        CSP / cache policy for Netlify-style hosts
-  assets/         logo, extension icons
+  assets/         logo, extension icons, Instrument Serif woff2 + OFL, noise.png
 Caddyfile.example production Caddy block
 LICENSE           MIT (© 2026 Timo)
 ```
