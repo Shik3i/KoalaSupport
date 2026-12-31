@@ -26,8 +26,8 @@
 
 | What | Where | Notes |
 |---|---|---|
-| Feedback address | `<body data-feedback-email="admin@koalastuff.net">` | Written into the footer link and every `mailto:`. Change it to a dedicated alias (e.g. `support@koalastuff.net`) once that mailbox exists. |
-| Monthly total | `.ledger__row--total[data-monthly-cost-row]` (hidden) + `<dd class="ledger__total" data-monthly-cost>` | Fill `data-monthly-cost="€ 12 / month"` and `main.js` unhides the row and prints the value. |
+| Feedback address | `<body data-feedback-email="feedback@koalastuff.net">` | Written into the footer link and every `mailto:`. `feedback@` is a catch-all on the domain. |
+| Monthly total | `.ledger__row--total[data-monthly-cost-row]` + `<dd class="ledger__total" data-monthly-cost>` | Set `data-monthly-cost="€ 2.50 / month"` (Ko-fi goal: €30/year server costs). Empty value keeps the row hidden and `main.js` leaves it hidden. |
 | Extension rows | `.rows` → `<article class="row">` | Left: `.ext` (icon, name, tagline, `.ext__links`). Right: `<form class="rate">`. Rating radios are named `rating-<id>`; the plain row carries `rate--plain` (no stars, 42 px offset to keep the columns on one line) and takes its name from its `<h3>` ("Something else"). |
 | Cost rows | `.ledger` → `.ledger__row` | `<dt>` = `.ledger__name` + `.ledger__desc`, `<dd class="ledger__cadence">` = `monthly` / `yearly` / `once` (rendered uppercase). |
 | Section links | `.bar__nav` | Three anchors in the hero brand bar: `#rate`, `#costs`, `#kofi`. |
