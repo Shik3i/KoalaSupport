@@ -7,7 +7,7 @@ for (const target of document.querySelectorAll("[data-feedback-address]")) {
   if (target.tagName === "A") target.href = `mailto:${feedbackEmail}`;
 }
 
-// Optional monthly total: hidden until data-monthly-cost is filled in.
+// Optional monthly total: the row stays hidden until data-monthly-cost is filled in.
 const costValue = (document.querySelector("[data-monthly-cost]")?.dataset.monthlyCost || "").trim();
 if (costValue) {
   const value = document.querySelector("[data-monthly-cost]");
@@ -54,11 +54,22 @@ for (const form of document.querySelectorAll("form.rate")) {
     if (status) status.textContent = text;
   };
 
+  const submit = form.querySelector('button[type="submit"]');
+  const textarea = form.querySelector("textarea");
+  const syncSubmit = () => {
+    if (!submit) return;
+    const ready = Boolean(ratingOf(form) || (textarea?.value || "").trim());
+    submit.disabled = !ready;
+  };
+
   for (const radio of form.querySelectorAll('input[type="radio"]')) {
     radio.addEventListener("change", () => {
       if (word) word.textContent = `${radio.value} / 5 — ${ratingWords[radio.value]}`;
+      syncSubmit();
     });
   }
+  textarea?.addEventListener("input", syncSubmit);
+  syncSubmit();
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -89,29 +100,4 @@ for (const form of document.querySelectorAll("form.rate")) {
       setStatus("Clipboard blocked. Select the text by hand.");
     }
   });
-}
-
-// Reveal sections on scroll (skipped when the user prefers no motion).
-const sections = document.querySelectorAll(".reveal");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (!reduceMotion && "IntersectionObserver" in window) {
-  document.documentElement.dataset.reveal = "on";
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          observer.unobserve(entry.target);
-        }
-      }
-    },
-    { rootMargin: "0px 0px -10% 0px", threshold: 0 },
-  );
-  for (const section of sections) observer.observe(section);
-  // Anything already on screen when the page loads shows straight away.
-  for (const section of sections) {
-    if (section.getBoundingClientRect().top < window.innerHeight * 0.9) section.classList.add("is-in");
-  }
-} else {
-  for (const section of sections) section.classList.add("is-in");
 }

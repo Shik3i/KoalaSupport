@@ -19,182 +19,190 @@
     <link rel="stylesheet" href="styles.css">
   </head>
   <body data-feedback-email="admin@koalastuff.net">
-    <header class="bar">
-      <a class="bar__brand" href="./" title="KoalaStuff Support">
-        <img src="assets/koalastuff-logo-128.png" alt="" width="22" height="22">
-        <span>KoalaStuff</span><span class="bar__sub">support</span>
-      </a>
-    </header>
-
-    <main>
-      <section class="hero wrap">
-        <div class="hero__copy">
-          <p class="tag">support.koalastuff.net</p>
-          <h1>Thanks for using<br><em>KoalaStuff.</em></h1>
-          <p class="lede">One person, a handful of small browser extensions, no accounts, no ads, no tracking. If one of them saves you a few minutes a week, this is the place to say so.</p>
-        </div>
-        <nav class="hero__index" aria-label="On this page">
-          <a href="#rate">Rate an extension</a>
-          <a href="#costs">What it costs</a>
+    <div class="hero-band">
+      <img class="mark" src="assets/koalastuff-logo-512.png" alt="" width="620" height="620" aria-hidden="true">
+      <header class="bar wrap">
+        <a class="bar__brand" href="./" title="KoalaStuff Support">
+          <img src="assets/koalastuff-logo-128.png" alt="" width="24" height="24">
+          <span>KoalaStuff</span><span class="bar__sub">support</span>
+        </a>
+        <nav class="bar__nav" aria-label="Sections">
+          <a href="#rate">Rate</a>
+          <a href="#costs">Costs</a>
           <a href="#kofi">Ko-fi</a>
         </nav>
+      </header>
+
+      <section class="hero wrap">
+        <p class="tag">support.koalastuff.net</p>
+        <h1>Thanks for using<br><em>KoalaStuff</em><span class="fg">.</span></h1>
+        <p class="lede">One person, a handful of small browser extensions, no accounts, no ads, no tracking. If one of them saves you a few minutes a week, this is the place to say so.</p>
+        <p class="meta"><span>MIT licensed</span><span>no accounts</span><span>no tracking</span></p>
       </section>
+    </div>
 
-      <section id="rate" class="section wrap reveal">
-        <header class="section__head">
-          <span class="num">01</span>
-          <h2>Rate an extension</h2>
-        </header>
-        <p class="section__note">Pick a rating, add a line if you like. Your mail app opens with the message ready to send. Nothing leaves this page by itself.</p>
+    <main>
+      <section id="rate" class="band band--paper">
+        <div class="wrap">
+          <header class="section__head">
+            <span class="num" aria-hidden="true">01</span>
+            <h2>Rate an extension</h2>
+          </header>
+          <p class="section__note">Pick a rating, add a line if you like. Your mail app opens with the message ready to send. Nothing leaves this page by itself.</p>
 
-        <div class="rows">
-          <article class="row">
-            <div class="ext">
-              <img class="ext__icon" src="assets/icons/koalasync.webp" alt="" width="44" height="44">
-              <div>
-                <h3>KoalaSync</h3>
-                <p class="ext__tag">Watch parties for any video: playback synced across YouTube, Netflix, Emby, Jellyfin, Plex and more.</p>
-                <p class="ext__links">
-                  <a class="u" href="https://chromewebstore.google.com/detail/koalasync/obbnmkmlaaddodakcbdljknjpagklifc" title="KoalaSync on the Chrome Web Store" rel="noopener noreferrer">Chrome</a>
-                  <a class="u" href="https://addons.mozilla.org/de/firefox/addon/koalasync/" title="KoalaSync on Firefox Add-ons" rel="noopener noreferrer">Firefox</a>
-                  <a class="u" href="https://sync.koalastuff.net" title="sync.koalastuff.net" rel="noopener noreferrer">sync.koalastuff.net</a>
-                </p>
+          <div class="rows">
+            <article class="row">
+              <div class="ext">
+                <img class="ext__icon" src="assets/icons/koalasync.webp" alt="" width="52" height="52">
+                <div>
+                  <h3>KoalaSync</h3>
+                  <p class="ext__tag">Watch parties for any video: playback synced across YouTube, Netflix, Emby, Jellyfin, Plex and more.</p>
+                  <p class="ext__links">
+                    <a class="u" href="https://chromewebstore.google.com/detail/koalasync/obbnmkmlaaddodakcbdljknjpagklifc" title="KoalaSync on the Chrome Web Store" rel="noopener noreferrer">Chrome</a>
+                    <a class="u" href="https://addons.mozilla.org/de/firefox/addon/koalasync/" title="KoalaSync on Firefox Add-ons" rel="noopener noreferrer">Firefox</a>
+                    <a class="u" href="https://sync.koalastuff.net" title="sync.koalastuff.net" rel="noopener noreferrer">sync.koalastuff.net</a>
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <form class="rate" novalidate>
-              <fieldset class="stars">
-                <legend class="sr-only">Rating for KoalaSync</legend>
-                <input type="radio" id="sync-5" name="rating-koalasync" value="5">
-                <label for="sync-5" title="Love it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
-                <input type="radio" id="sync-4" name="rating-koalasync" value="4">
-                <label for="sync-4" title="Good"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
-                <input type="radio" id="sync-3" name="rating-koalasync" value="3">
-                <label for="sync-3" title="Fine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
-                <input type="radio" id="sync-2" name="rating-koalasync" value="2">
-                <label for="sync-2" title="Meh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
-                <input type="radio" id="sync-1" name="rating-koalasync" value="1">
-                <label for="sync-1" title="Nope"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
-              </fieldset>
-              <p class="rating-word" aria-live="polite">not rated</p>
-              <label class="sr-only" for="sync-msg">Message about KoalaSync</label>
-              <textarea id="sync-msg" class="line" rows="1" maxlength="400" placeholder="One line, if you want"></textarea>
-              <div class="actions">
-                <button type="submit" class="text-btn">Send</button>
-                <button type="button" class="text-btn text-btn--quiet" data-copy hidden>Copy</button>
-                <span class="status" role="status"></span>
-              </div>
-            </form>
-          </article>
+              <form class="rate" novalidate>
+                <fieldset class="stars">
+                  <legend class="sr-only">Rating for KoalaSync</legend>
+                  <input type="radio" id="sync-5" name="rating-koalasync" value="5">
+                  <label for="sync-5" title="Love it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
+                  <input type="radio" id="sync-4" name="rating-koalasync" value="4">
+                  <label for="sync-4" title="Good"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
+                  <input type="radio" id="sync-3" name="rating-koalasync" value="3">
+                  <label for="sync-3" title="Fine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
+                  <input type="radio" id="sync-2" name="rating-koalasync" value="2">
+                  <label for="sync-2" title="Meh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
+                  <input type="radio" id="sync-1" name="rating-koalasync" value="1">
+                  <label for="sync-1" title="Nope"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
+                </fieldset>
+                <p class="rating-word" aria-live="polite">not rated</p>
+                <label class="sr-only" for="sync-msg">Message about KoalaSync</label>
+                <textarea id="sync-msg" class="line" rows="1" maxlength="400" placeholder="One line, if you want"></textarea>
+                <div class="actions">
+                  <button type="submit" class="btn btn--send">Send</button>
+                  <button type="button" class="text-btn text-btn--quiet" data-copy hidden>Copy</button>
+                  <span class="status" role="status"></span>
+                </div>
+              </form>
+            </article>
 
-          <article class="row">
-            <div class="ext">
-              <img class="ext__icon" src="assets/icons/koalashot.webp" alt="" width="44" height="44">
-              <div>
-                <h3>KoalaShot</h3>
-                <p class="ext__tag">Full-page screenshots in the browser, with a local editor for arrows, blur and redaction.</p>
-                <p class="ext__links">
-                  <a class="u" href="https://chromewebstore.google.com/detail/koalashot/ohdhaimfgkjcnggkhggomgajclnhhbfk" title="KoalaShot on the Chrome Web Store" rel="noopener noreferrer">Chrome</a>
-                  <a class="u" href="https://shot.koalastuff.net" title="shot.koalastuff.net" rel="noopener noreferrer">shot.koalastuff.net</a>
-                </p>
+            <article class="row">
+              <div class="ext">
+                <img class="ext__icon" src="assets/icons/koalashot.webp" alt="" width="52" height="52">
+                <div>
+                  <h3>KoalaShot</h3>
+                  <p class="ext__tag">Full-page screenshots in the browser, with a local editor for arrows, blur and redaction.</p>
+                  <p class="ext__links">
+                    <a class="u" href="https://chromewebstore.google.com/detail/koalashot/ohdhaimfgkjcnggkhggomgajclnhhbfk" title="KoalaShot on the Chrome Web Store" rel="noopener noreferrer">Chrome</a>
+                    <a class="u" href="https://shot.koalastuff.net" title="shot.koalastuff.net" rel="noopener noreferrer">shot.koalastuff.net</a>
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <form class="rate" novalidate>
-              <fieldset class="stars">
-                <legend class="sr-only">Rating for KoalaShot</legend>
-                <input type="radio" id="shot-5" name="rating-koalashot" value="5">
-                <label for="shot-5" title="Love it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
-                <input type="radio" id="shot-4" name="rating-koalashot" value="4">
-                <label for="shot-4" title="Good"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
-                <input type="radio" id="shot-3" name="rating-koalashot" value="3">
-                <label for="shot-3" title="Fine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
-                <input type="radio" id="shot-2" name="rating-koalashot" value="2">
-                <label for="shot-2" title="Meh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
-                <input type="radio" id="shot-1" name="rating-koalashot" value="1">
-                <label for="shot-1" title="Nope"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
-              </fieldset>
-              <p class="rating-word" aria-live="polite">not rated</p>
-              <label class="sr-only" for="shot-msg">Message about KoalaShot</label>
-              <textarea id="shot-msg" class="line" rows="1" maxlength="400" placeholder="One line, if you want"></textarea>
-              <div class="actions">
-                <button type="submit" class="text-btn">Send</button>
-                <button type="button" class="text-btn text-btn--quiet" data-copy hidden>Copy</button>
-                <span class="status" role="status"></span>
-              </div>
-            </form>
-          </article>
+              <form class="rate" novalidate>
+                <fieldset class="stars">
+                  <legend class="sr-only">Rating for KoalaShot</legend>
+                  <input type="radio" id="shot-5" name="rating-koalashot" value="5">
+                  <label for="shot-5" title="Love it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
+                  <input type="radio" id="shot-4" name="rating-koalashot" value="4">
+                  <label for="shot-4" title="Good"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
+                  <input type="radio" id="shot-3" name="rating-koalashot" value="3">
+                  <label for="shot-3" title="Fine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
+                  <input type="radio" id="shot-2" name="rating-koalashot" value="2">
+                  <label for="shot-2" title="Meh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
+                  <input type="radio" id="shot-1" name="rating-koalashot" value="1">
+                  <label for="shot-1" title="Nope"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.7 1.1 6.6L12 17.7 6.2 20.9l1.1-6.6L2.5 9.6l6.6-.9L12 2.6z"/></svg></label>
+                </fieldset>
+                <p class="rating-word" aria-live="polite">not rated</p>
+                <label class="sr-only" for="shot-msg">Message about KoalaShot</label>
+                <textarea id="shot-msg" class="line" rows="1" maxlength="400" placeholder="One line, if you want"></textarea>
+                <div class="actions">
+                  <button type="submit" class="btn btn--send">Send</button>
+                  <button type="button" class="text-btn text-btn--quiet" data-copy hidden>Copy</button>
+                  <span class="status" role="status"></span>
+                </div>
+              </form>
+            </article>
 
-          <article class="row">
-            <div class="ext">
-              <img class="ext__icon ext__icon--plain" src="assets/koalastuff-logo-128.png" alt="" width="44" height="44">
-              <div>
-                <h3>Something else</h3>
-                <p class="ext__tag">Bugs, ideas, or thoughts on the tools that are not in a store yet: KoalaSound, KoalaClicker, KoalaCookies and the rest.</p>
-                <p class="ext__links">
-                  <a class="u" href="https://koalastuff.net/projects/" title="All KoalaStuff projects" rel="noopener noreferrer">All projects</a>
-                  <a class="u" href="https://github.com/Shik3i" title="Shik3i on GitHub" rel="noopener noreferrer">GitHub</a>
-                </p>
+            <article class="row">
+              <div class="ext">
+                <img class="ext__icon ext__icon--plain" src="assets/koalastuff-logo-128.png" alt="" width="52" height="52">
+                <div>
+                  <h3>Something else</h3>
+                  <p class="ext__tag">Bugs, ideas, or thoughts on the tools that are not in a store yet: KoalaSound, KoalaClicker, KoalaCookies and the rest.</p>
+                  <p class="ext__links">
+                    <a class="u" href="https://koalastuff.net/projects/" title="All KoalaStuff projects" rel="noopener noreferrer">All projects</a>
+                    <a class="u" href="https://github.com/Shik3i" title="Shik3i on GitHub" rel="noopener noreferrer">GitHub</a>
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <form class="rate rate--plain" data-extension="KoalaStuff" novalidate>
-              <p class="rating-word">no rating needed</p>
-              <label class="sr-only" for="other-msg">Message</label>
-              <textarea id="other-msg" class="line" rows="2" maxlength="600" placeholder="Which tool, and what happened?"></textarea>
-              <div class="actions">
-                <button type="submit" class="text-btn">Send</button>
-                <button type="button" class="text-btn text-btn--quiet" data-copy hidden>Copy</button>
-                <span class="status" role="status"></span>
-              </div>
-            </form>
-          </article>
+              <form class="rate rate--plain" data-extension="KoalaStuff" novalidate>
+                <p class="rating-word">no rating needed</p>
+                <label class="sr-only" for="other-msg">Message</label>
+                <textarea id="other-msg" class="line" rows="2" maxlength="600" placeholder="Which tool, and what happened?"></textarea>
+                <div class="actions">
+                  <button type="submit" class="btn btn--send">Send</button>
+                  <button type="button" class="text-btn text-btn--quiet" data-copy hidden>Copy</button>
+                  <span class="status" role="status"></span>
+                </div>
+              </form>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section id="costs" class="section wrap reveal">
-        <header class="section__head">
-          <span class="num">02</span>
-          <h2>What it costs</h2>
-        </header>
-        <p class="section__note">One small invoice every month, paid out of pocket. Nothing here is a subscription.</p>
+      <section id="costs" class="band band--ink">
+        <div class="wrap">
+          <header class="section__head">
+            <span class="num" aria-hidden="true">02</span>
+            <h2>What it costs</h2>
+          </header>
+          <p class="section__note">One small invoice every month, paid out of pocket. Nothing here is a subscription.</p>
 
-        <dl class="ledger">
-          <div class="ledger__row">
-            <dt>
-              <span class="ledger__name">Hetzner VPS</span>
-              <span class="ledger__desc">Runs this page, the relay behind KoalaSync, and the other koalastuff.net services.</span>
-            </dt>
-            <dd class="ledger__cadence">monthly</dd>
-          </div>
-          <div class="ledger__row">
-            <dt>
-              <span class="ledger__name">Domains</span>
-              <span class="ledger__desc">koalastuff.net and its subdomains: sync, shot, bye, support and friends.</span>
-            </dt>
-            <dd class="ledger__cadence">yearly</dd>
-          </div>
-          <div class="ledger__row">
-            <dt>
-              <span class="ledger__name">Chrome Web Store</span>
-              <span class="ledger__desc">Developer registration, paid once. Firefox Add-ons and GitHub are free.</span>
-            </dt>
-            <dd class="ledger__cadence">once</dd>
-          </div>
-          <div class="ledger__row ledger__row--total" data-monthly-cost-row hidden>
-            <dt><span class="ledger__name">Total</span></dt>
-            <dd class="ledger__total" data-monthly-cost></dd>
-          </div>
-        </dl>
+          <dl class="ledger">
+            <div class="ledger__row">
+              <dt>
+                <span class="ledger__name">Hetzner VPS</span>
+                <span class="ledger__desc">Runs this page, the relay behind KoalaSync, and the other koalastuff.net services.</span>
+              </dt>
+              <dd class="ledger__cadence">monthly</dd>
+            </div>
+            <div class="ledger__row">
+              <dt>
+                <span class="ledger__name">Domains</span>
+                <span class="ledger__desc">koalastuff.net and its subdomains: sync, shot, bye, support and friends.</span>
+              </dt>
+              <dd class="ledger__cadence">yearly</dd>
+            </div>
+            <div class="ledger__row">
+              <dt>
+                <span class="ledger__name">Chrome Web Store</span>
+                <span class="ledger__desc">Developer registration, paid once. Firefox Add-ons and GitHub are free.</span>
+              </dt>
+              <dd class="ledger__cadence">once</dd>
+            </div>
+            <div class="ledger__row ledger__row--total" data-monthly-cost-row hidden>
+              <dt><span class="ledger__name">Total</span></dt>
+              <dd class="ledger__total" data-monthly-cost></dd>
+            </div>
+          </dl>
+        </div>
       </section>
 
-      <section id="kofi" class="section wrap reveal">
-        <header class="section__head">
-          <span class="num">03</span>
-          <h2>Or buy the server <em>a coffee.</em></h2>
-        </header>
-        <p class="section__note">One-off or monthly, no account needed. Never required: everything stays free and MIT licensed, and a rating above helps just as much.</p>
-        <a class="kofi__link" href="https://ko-fi.com/koaladev" title="Support KoalaStuff on Ko-fi" rel="noopener noreferrer">ko-fi.com/koaladev<span aria-hidden="true">↗</span></a>
+      <section id="kofi" class="band band--green">
+        <div class="wrap">
+          <header class="section__head">
+            <span class="num" aria-hidden="true">03</span>
+            <h2>Or buy the server <em>a coffee.</em></h2>
+          </header>
+          <p class="section__note">One-off or monthly, no account needed. Never required: everything stays free and MIT licensed, and a rating above helps just as much.</p>
+          <a class="kofi__link" href="https://ko-fi.com/koaladev" title="Support KoalaStuff on Ko-fi" rel="noopener noreferrer">ko-fi.com/koaladev<span aria-hidden="true">↗</span></a>
+        </div>
       </section>
     </main>
 
