@@ -1,0 +1,29 @@
+support.koalastuff.net {
+	encode zstd gzip
+
+	root * /var/www/support
+
+	# Static folder build, no runtime. {path}/index.html keeps clean URLs working.
+	try_files {path} {path}/index.html {path}.html {path}/
+
+	file_server {
+		hide .*
+		precompressed zstd br gzip
+	}
+
+	@static {
+		file
+		path *.ico *.css *.js *.png *.svg *.webp *.avif *.woff *.woff2 *.ttf
+	}
+	header @static Cache-Control "public, max-age=86400"
+
+	header {
+		Content-Security-Policy "default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Frame-Options "DENY"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		-Server
+	}
+}
